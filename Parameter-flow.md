@@ -39,3 +39,26 @@ The event is catched again using the _v-on_ attribute within the parent template
 
 or it can be reemitted using _v-on_ the same way like it is done in the child component   
 `<loginChildComponent v-on:logged-in="$emit('logged-in',userid)"/>`
+
+# Submitting values
+Values are submitted using basic HTML form tag, whereas the single input elements are bound to the data using the _v-model_ directive. The form itself needs an event handler declared for submitting the forms values using the _@submit_ shorthand attribute  
+```html
+<form @submit="submitForm">
+<input type="text" v-model="title" name="title" placeholder="title...">
+<input type="submit" value="save">
+</form>
+```  
+
+The handling method is added to _export default_ methods' block and gets the event passed as parameter. Important - prevent the default handling in case to omit the default flow (reload of the page)  
+```javascript
+methods: {
+ submitForm(e) {
+  e.preventDefault();
+  const newObject = {title: this.title};
+  // send to parent
+  this.$emit('new-submit',newObject);
+  // clear input
+  this.title = '';
+  }
+}
+```
