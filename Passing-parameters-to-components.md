@@ -6,7 +6,14 @@ Components define their parameters as "props" in the "export default" declaratio
 * parameter with default `props: { userid: { type: String, default: 'Unknown User' } }`
 
 # Passing parameters from parent
-The parent Vue component can pass values, for example parameters declared in the parents data part, to the props declared in a component like this  
+The parent Vue component can pass values, for example parameters declared in the parents data part, to the props declared in a component like this 
+ 
 `<MyComponent`**`v-bind:userid`**:`id_declared_in_parents_data_struct`  
 or short  
-`<MyComponent`**`:userid`**:`id_declared_in_parents_data_struct`
+`<MyComponent`**`:userid`**:`id_declared_in_parents_data_struct`  
+
+The _v-bind_ instruction can also be used within html tags to bind parameter values to their tag-attributes - this example shows a conditional binding of an CSS-class in case an attribute is set to true  
+
+`<div v-bind:class="{'css-is-logged-in'}:user.loggedin"`
+
+Here the CSS class _css-is-logged-in_ is bind to the div in case the parameter _user.loggedin_ is set to true
