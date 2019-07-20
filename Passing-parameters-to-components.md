@@ -1,4 +1,4 @@
-# Declaring Component parameters
+# Declaring component parameters
 Components define their parameters as "props" in the "export default" declaration - there one can define the name and type  and other attributes.
 * two named parameters `props: ['userid','mail']`
 * parameter with allowed types `props: { userid: [String, Number] }`
