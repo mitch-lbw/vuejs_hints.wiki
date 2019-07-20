@@ -30,7 +30,8 @@ The method is declared in the _export default_ script part
 Typically the state is stored in the main Vue-App component, while child components or components even deeper within the application tree can manipulate those state. Operations on those state (CRUD) thus should be implemented in the main component. To achieve this, child components can emit an event which the main component listens for
 ### Emitting an event
 A child component can emit an event an pass a payload like this  
-`@click="$emit('logged-in',userid)"`
+`@click="$emit('logged-in',userid)"`  
+_@click_ is a shorthand for _v-on:click_
 ### Catch the event
 The event is catched again using the _v-on_ attribute within the parent template where the child component is included  
 `<loginChildComponent v-on:logged-in="handleLoggedIn"/>`  
