@@ -5,7 +5,7 @@ Components define their parameters as "props" in the "export default" declaratio
 * parameter with attributes `props: { userid: { type: String, required: true } }`
 * parameter with default `props: { userid: { type: String, default: 'Unknown User' } }`
 
-# Passing parameters from parent
+# Passing / Binding parameters from parent
 The parent Vue component can pass values, for example parameters declared in the parents data part, to the props declared in a component like this 
  
 `<MyComponent`**`v-bind:userid`**:`id_declared_in_parents_data_struct`  
