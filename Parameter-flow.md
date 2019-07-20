@@ -31,6 +31,7 @@ Typically the state is stored in the main Vue-App component, while child compone
 ### Emitting an event
 A child component can emit an event an pass a payload like this  
 `@click="$emit('logged-in',userid)"`  
+  
 _@click_ is a shorthand for _v-on:click_
 ### Catch the event
 The event is catched again using the _v-on_ attribute within the parent template where the child component is included  
